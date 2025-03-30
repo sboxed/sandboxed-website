@@ -1,0 +1,211 @@
+---
+title: Welcome to Sandboxed
+description: Sandboxed is a Flutter tool for developing, testing, and showcasing UI components in isolation — like Storybook, but built for Flutter.
+template: splash
+hero:
+  tagline: The modern UI component workbench for Flutter
+  image:
+    file: ../../assets/logo.png
+    alt: Sandboxed logo
+  actions:
+    - text: View on GitHub
+      link: https://github.com/sboxed/sandboxed
+      icon: github
+      variant: primary
+    - text: Material Demo
+      link: https://material.sboxed.dev/
+      icon: right-arrow
+      variant: primary
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import { Steps } from "@astrojs/starlight/components";
+import { Icon } from "@astrojs/starlight/components";
+import HeroBanner from "../../components/HeroBanner.astro";
+import PackageGrid from "../../components/PackageGrid.astro";
+import Roadmap from "../../components/Roadmap.astro";
+import UnstableBanner from "../../components/UnstableBanner.astro";
+
+<HeroBanner />
+
+<UnstableBanner title="Early Development Status">
+  Sandboxed is currently in an **unstable state** and will have breaking changes. 
+  It's open now to gather feedback from Flutter enthusiasts. 
+  If you're interested in trying it out and providing input, 
+  I welcome your participation, but please be aware that APIs and functionality may change significantly as development progresses.
+</UnstableBanner>
+
+## Features
+
+<CardGrid stagger>
+  <Card title="📦 Isolated Development" >
+    Develop and test widgets in isolation without the complexity of your full app. Focus on one component at a time to create better UI building blocks.
+  </Card>
+  <Card title="🎨 Live Preview" >
+    See your changes in real-time with hot reload support for faster development. Instantly visualize how parameter changes affect your components.
+  </Card>
+  <Card title="🧪 Interactive Parameters" >
+    Control your widget properties with interactive controls for booleans, colors, numbers, and more. Experiment with different configurations without changing code.
+  </Card>
+  <Card title="🧩 Built-in Addons" >
+    Enhance development with pan, theme switching, safe area visualization, viewport controls, and more tools to perfect your components.
+  </Card>
+  <Card title="🏷️ Tagging & Search">
+    Organize and find components easily with tags and a searchable component catalog. Navigate your component library efficiently.
+  </Card>
+  <Card title="📱 Responsive Testing">
+    Test your components across different screen sizes and device orientations. Ensure your UI works perfectly on any Flutter platform.
+  </Card>
+</CardGrid>
+
+## How It Works
+
+<Tabs>
+  <TabItem label="Define Component Meta">
+    ```dart
+    Meta get meta => Meta<SandboxButton>(
+      name: 'Button',
+      module: 'Features / Core',
+      component: SandboxButton,
+      decorators: [
+        Decorator((context, story) => Padding(
+          padding: const EdgeInsets.all(16),
+          child: story,
+        )),
+      ],
+    );
+    ```
+  </TabItem>
+  <TabItem label="Create Interactive Stories">
+    ```dart
+    Story get $Green => Story(
+      name: 'Green',
+      builder: (context, params) {
+        return SandboxButton(
+          onPressed: () {},
+          title: params.string('title').required("Lorem"),
+          color: params.color('color').required(Colors.green),
+          size: params.single('size', SandboxButtonSize.values)
+                    .required(SandboxButtonSize.small),
+        );
+      },
+    );
+    ```
+  </TabItem>
+  <TabItem label="Preview in Sandbox UI">
+    ```dart
+    import 'package:sandboxed_sandbox/components.g.dart';
+
+    // Run your Sandboxed app to preview all components
+    void main() {
+      runApp(
+        const SandboxedApp(
+          components: components,
+        ),
+      );
+    }
+    ```
+  </TabItem>
+</Tabs>
+
+## Getting Started
+
+<Steps>
+  1. **Add sandboxed in your `pubspec.yaml`**:
+
+      ```yaml
+      dependencies:
+        sandboxed_core:
+        sandboxed:
+      dev_dependencies:
+        sandboxed_generator:
+      ```
+
+  2. **Install dependencies**:
+
+      ```bash
+      flutter pub get
+      ```
+
+  3. **Write Meta and stories**
+
+  4. **Run build_runner** (required only when adding, renaming, removing `Meta` or `Story`):
+  
+      ```bash
+      flutter pub run build_runner build
+      ```
+
+  5. Build sandboxed app with generated components
+
+      ```dart
+      import 'package:sandboxed_sandbox/components.g.dart';
+
+      // Run your Sandboxed app to preview all components
+      void main() {
+        runApp(
+          const SandboxedApp(
+            components: components,
+          ),
+        );
+      }
+      ```
+</Steps>
+
+## Packages
+
+<PackageGrid packages={[
+  {
+    title: "Sandboxed",
+    description: "Main runtime & viewer UI for your component stories",
+    icon: "puzzle",
+    link: "https://github.com/sboxed/sandboxed/tree/main/packages/sandboxed"
+  },
+  {
+    title: "Core",
+    description: "Core primitives: Meta, Story, Params, and more",
+    icon: "setting",
+    link: "https://github.com/sboxed/sandboxed/tree/main/packages/sandboxed_core"
+  },
+  {
+    title: "Generator",
+    description: "Code generation for story and component registry",
+    icon: "approve-check",
+    link: "https://github.com/sboxed/sandboxed/tree/main/packages/sandboxed_generator"
+  },
+  {
+    title: "UI Kit",
+    description: "UI components used in the viewer interface",
+    icon: "open-book",
+    link: "https://github.com/sboxed/sandboxed/tree/main/packages/sandboxed_ui_kit"
+  }
+]} />
+
+## Roadmap
+
+<Roadmap items={[
+  {
+    status: "completed",
+    text: "Story Preview"
+  },
+  {
+    status: "completed",
+    text: "URL state & session persistence"
+  },
+  {
+    status: "partial",
+    text: "Generated markdown docs from source/meta"
+  },
+  {
+    status: "planned",
+    text: "Param mismatch detection + auto fixes"
+  },
+  {
+    status: "planned",
+    text: "Local golden test running"
+  },
+  {
+    status: "planned",
+    text: "Extended param types (select, JSON, code)"
+  }
+]} />

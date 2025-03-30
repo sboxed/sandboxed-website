@@ -1,0 +1,23 @@
+---
+// Roadmap.astro
+import type { RoadmapItemProps } from './RoadmapItem.astro';
+import RoadmapItem from './RoadmapItem.astro';
+
+interface Props {
+  items: RoadmapItemProps[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="roadmap">
+  {items.map(item => (
+    <RoadmapItem status={item.status} text={item.text} />
+  ))}
+</div>
+
+<style>
+  .roadmap {
+    margin: 2rem 0;
+  }
+</style>

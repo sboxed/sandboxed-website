@@ -1,0 +1,41 @@
+---
+// HeroBanner.astro
+interface Props {
+  heading?: string;
+  text?: string;
+}
+
+const { 
+  heading = "Design. Build. Preview.", 
+  text = "Speed up development. Improve maintainability. Share confidently."
+} = Astro.props;
+---
+
+<div class="hero-banner">
+  <div class="banner-content">
+    <div class="banner-heading">{heading}</div>
+    <p class="banner-text">{text}</p>
+  </div>
+</div>
+
+<style>
+  .hero-banner {
+    background-color: var(--sl-color-bg-nav);
+    padding: 2rem;
+    border-radius: 0.75rem;
+    margin: 2rem 0 3rem;
+    text-align: center;
+  }
+  
+  .banner-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  .banner-text {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin: 0;
+  }
+</style>

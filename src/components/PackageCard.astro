@@ -1,0 +1,72 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import type { StarlightIcon } from '@astrojs/starlight/types';
+
+interface Props {
+  title: string;
+  description: string;
+  icon: StarlightIcon;
+  link: string;
+}
+
+const { title, description, icon, link } = Astro.props;
+---
+
+<div class="package-card">
+  <h3>
+    <Icon name={icon} size="1.2em" />
+    {title}
+  </h3>
+  <p>{description}</p>
+  <a href={link} class="package-link">Learn more →</a>
+</div>
+
+<style>
+  h3 {
+    text-wrap: nowrap;
+    text-overflow: clip;
+  }
+
+  .package-card {
+    background-color: var(--sl-color-bg-nav);
+    border-radius: 0.5rem;
+    margin-top: 0rem !important;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-border);
+    transition: transform 0.2s, box-shadow 0.2s;
+    height: 100%; /* Take full height of grid cell */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .package-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .package-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+  
+  .package-card p {
+    margin: 0.5rem 0 1rem;
+    color: var(--sl-color-text);
+    line-height: 1.5;
+    flex-grow: 1; /* Allow description to take available space */
+  }
+  
+  .package-link {
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .package-link:hover {
+    text-decoration: underline;
+  }
+</style>

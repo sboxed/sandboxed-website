@@ -1,0 +1,38 @@
+---
+import type { StarlightIcon } from '@astrojs/starlight/types';
+import PackageCard from './PackageCard.astro';
+
+interface Package {
+  title: string;
+  description: string;
+  icon: StarlightIcon;
+  link: string;
+}
+
+interface Props {
+  packages: Package[];
+}
+
+const { packages } = Astro.props;
+---
+
+<div class="packages-grid">
+  {packages.map(pkg => (
+    <PackageCard
+      title={pkg.title}
+      description={pkg.description}
+      icon={pkg.icon}
+      link={pkg.link}
+    />
+  ))}
+</div>
+
+<style>
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+    align-items: stretch; /* Ensure all grid items stretch to same height */
+  }
+</style>

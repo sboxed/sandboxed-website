@@ -1,0 +1,73 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+// RoadmapItem.astro
+
+export interface RoadmapItemProps {
+  status: 'completed' | 'partial' | 'planned';
+  text: string;
+}
+
+interface Props extends RoadmapItemProps {}
+
+const { status, text } = Astro.props;
+
+const getIcon = (status: string) => {
+  switch (status) {
+    case 'completed': return 'approve-check';
+    case 'partial': return 'approve-check-circle';
+    case 'planned': return 'pencil';
+    default: return 'pencil';
+  }
+};
+
+const icon = getIcon(status);
+---
+
+<div class="roadmap-item">
+  <div class={`roadmap-status ${status}`}>
+    <Icon name={icon} />
+  </div>
+  <div class="roadmap-text">{text}</div>
+</div>
+
+<style>
+  .roadmap-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* margin-bottom: 1rem; */
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-bg-nav);
+  }
+  
+  .roadmap-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+  }
+
+  .roadmap-text {
+    margin: 0!important;
+    line-height: normal;
+  }
+  
+  .completed {
+    background-color: var(--sl-color-green-low);
+    color: var(--sl-color-green);
+  }
+  
+  .partial {
+    background-color: var(--sl-color-orange-low);
+    color: var(--sl-color-orange);
+  }
+  
+  .planned {
+    background-color: var(--sl-color-gray-low);
+    color: var(--sl-color-gray);
+  }
+</style>

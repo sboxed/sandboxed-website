@@ -1,0 +1,81 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import type { StarlightIcon } from "@astrojs/starlight/types";
+
+interface Props {
+  title?: string;
+  icon?: StarlightIcon;
+}
+
+const { 
+  title = "Development Status", 
+  icon = "warning" 
+} = Astro.props;
+---
+
+<div class="disclaimer-banner">
+  <div class="disclaimer-icon">
+    <Icon name={icon} size="1.5em" />
+  </div>
+  <div class="disclaimer-content">
+    <h3 class="disclaimer-title">{title}</h3>
+    <div class="disclaimer-body">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .disclaimer-banner {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin: 2rem 0;
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-orange-low);
+    border: 1px solid var(--sl-color-orange);
+  }
+  
+  .disclaimer-icon {
+    display: flex;
+    align-items: flex-start;
+    color: var(--sl-color-orange);
+    padding-top: 0.25rem;
+  }
+  
+  .disclaimer-content {
+    flex: 1;
+    margin-top: 0 !important;
+  }
+  
+  .disclaimer-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: var(--sl-color-orange-dark);
+  }
+  
+  .disclaimer-body {
+    color: var(--sl-color-text);
+    line-height: 1.5;
+  }
+  
+  .disclaimer-body :global(p) {
+    margin: 0 0 0.75rem 0;
+  }
+  
+  .disclaimer-body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  
+  @media (max-width: 600px) {
+    .disclaimer-banner {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .disclaimer-icon {
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+<script>
+  import { logEvent } from "firebase/analytics";
+  import { analytics } from "../firebase/client.ts";
+
+  if (analytics) {
+    document.addEventListener("DOMContentLoaded", () => {
+      logEvent(analytics!, "page_view", {
+        page_path: window.location.pathname,
+        page_title: document.title,
+      });
+    });
+
+    document.addEventListener("astro:page-load", () => {
+      logEvent(analytics!, "page_view", {
+        page_path: window.location.pathname,
+        page_title: document.title,
+      });
+    });
+  }
+</script>
